@@ -1,0 +1,66 @@
+.task-item {
+    display: flex;
+    align-items: center;
+    column-gap: 12px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    height: var(--input-height);
+    width: 500px;
+
+
+    &:hover {
+        background-color: var(--color-gray-1);
+    }
+
+    &.inprocess {
+        background-color: var(--color-dark-2);
+        border-color: var(--color-dark-2);
+
+        &:hover {
+            background-color: var(--color-dark-1);
+        }
+
+        .task-item__label {
+            color: white;
+        }
+
+        .task-item__checkbox:not(:checked) {
+            border-color: var(--color-white);
+        }
+    }
+
+    &.completed{
+        background-color: var(--color-gray-3);
+        .task-item__label {
+            text-decoration: line-through;
+            color: var(--color-gray-1);
+        }
+    }
+}
+
+.task-item__label {
+    width: 100%;
+    pointer-events: none;
+    font-size: var(--font-card-size);
+    font-weight: 500;
+    text-wrap: wrap;
+}
+
+.task-item__status-icon {
+    flex-shrink: 0;
+    width: var(--font-card-size);
+    height: var(--font-card-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Стили для самой иконки внутри */
+.status-icon {
+    width: auto;
+    height: var(--font-card-size); /* Уменьшил с 30px, чтобы лучше вписывалась */
+    object-fit: contain;
+    display: block;
+}
