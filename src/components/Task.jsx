@@ -7,7 +7,9 @@ const Task = (props) => {
     const {
         className = "",
         title,
-        status = "default"
+        id,
+        status = "default",
+        onTaskStatusChange,
     } = props;
 
     const getStatusIconPath = () => {
@@ -22,7 +24,11 @@ const Task = (props) => {
     };
 
     return (
-        <li className={`task-item ${className}`}>
+        <li
+            className={`task-item ${className}`}
+            id={id}
+            onClick = {(event) => {onTaskStatusChange(id, status)}}
+        >
             <div className="task-item__status-icon">
                 <img
                     src={getStatusIconPath()}

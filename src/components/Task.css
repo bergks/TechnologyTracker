@@ -1,4 +1,4 @@
-.task-item {
+.task-item, .task__empty-message {
     display: flex;
     align-items: center;
     column-gap: 12px;
@@ -8,19 +8,17 @@
     border-radius: var(--border-radius);
     height: var(--input-height);
     width: 500px;
+    transition: all 0.3s ease;
+    transition-property: background-color, border-color, transform;
 
 
     &:hover {
-        background-color: var(--color-gray-1);
+        transform: translateY(-2px);
     }
 
     &.inprocess {
         background-color: var(--color-dark-2);
         border-color: var(--color-dark-2);
-
-        &:hover {
-            background-color: var(--color-dark-1);
-        }
 
         .task-item__label {
             color: white;

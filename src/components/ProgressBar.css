@@ -10,11 +10,16 @@
     border: var(--border);
     border-radius: var(--border-radius);
     background-color: var(--color-gray-2);
+    overflow: hidden;
+    position: relative;
 
     .progress-bar-inner{
         height: 100%;
         border: var(--border);
         border-radius: var(--border-radius);
+        transition: width 0.5s ease-in-out;
+
+        width: 0%;
 
         &.progress-bar-inner-inprocess{
             background-color: var(--color-black);
