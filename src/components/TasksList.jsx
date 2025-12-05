@@ -5,22 +5,31 @@ const TasksList = (props) => {
     const {
         tasks = [],
         onTaskStatusChange,
+        onNotesChange,
+        filteredTasks,
     } = props
 
     const hasTasks = tasks.length > 0
+    const isEmptyFilteredTasks = filteredTasks?.length === 0;
 
     if (!hasTasks) {
         return (<div className="task__empty-message">Заданий нет</div>)
     }
+
+    if (hasTasks && isEmptyFilteredTasks) {
+        return (<div className="todo__empty-message">Задания не найдены</div>)
+    }
     return (
         <ul className="tasks-list">
-            {tasks.map((task) =>
+            {(filteredTasks ?? tasks).map((task) =>
                 <Task
                 className= {task.isComplete}
                 title={task.title}
                 id = {task.id}
                 key={task.id}
                 status = {task.isComplete}
+                notes = {task.notes}
+                onNotesChange={onNotesChange}
                 onTaskStatusChange = {onTaskStatusChange}/>
             )}
         </ul>

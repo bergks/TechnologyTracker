@@ -1,5 +1,6 @@
 .task-item, .task__empty-message {
     display: flex;
+    position: relative;
     align-items: center;
     column-gap: 12px;
     padding-left: 20px;
@@ -38,6 +39,11 @@
     }
 }
 
+.task-item__container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
 .task-item__label {
     width: 100%;
     pointer-events: none;
