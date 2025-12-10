@@ -12,7 +12,9 @@ const ProgressBar = props => {
                 <div className={`progress-bar-inner progress-bar-inner-${info}`}
                      style={{width: `${(part*100)/total}%`}}></div>
             </div>
-            <div className="progress-bar__percent">{Math.round((part*100)/total)}%</div>
+            <div className="progress-bar__percent">
+                {total > 0 ? Math.round((part * 100) / total) : 0}%
+            </div>
         </div>
     )
 }

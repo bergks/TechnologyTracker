@@ -1,6 +1,248 @@
-.progress-header {
+
+.progress-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 30px;
+}
+
+/* Первый блок - прогресс бары */
+.progress-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 24px;
+    margin-bottom: 20px;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 1rem;
+    gap: 20px;
 }
+
+.progress-bar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+    min-width: 100px;
+    text-transform: capitalize;
+}
+
+.progress-bar-wrapper {
+    flex: 1;
+    height: 8px;
+    background-color: var(--color-gray-1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+
+
+.progress-percent {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark-1);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Второй блок - дедлайны */
+.deadlines-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.deadlines-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.deadline-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.deadline-label {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+    min-width: 140px;
+}
+
+.deadline-count {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-dark-1);
+    min-width: 40px;
+}
+
+.deadline-percent {
+    font-size: 20px;
+    color: var(--color-gray-4);
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Третий блок - сложность */
+.difficulty-section {
+    grid-column: 1 / -1;
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.difficulty-section h3 {
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin: 0 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-gray-2);
+}
+
+.difficulty-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    transition: transform 1s ease;
+}
+
+.difficulty-item {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+}
+
+.difficulty-item:hover {
+    transform: translateY(-2px);
+}
+
+.difficulty-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.difficulty-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin: 0 0 8px 0;
+    text-transform: capitalize;
+}
+
+.difficulty-count {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.difficulty-percent {
+    font-size: 14px;
+    color: var(--color-gray-4);
+    margin: 0;
+}
+
+/* Цвета для сложностей */
+.difficulty-item.beginner .difficulty-icon,
+.difficulty-item.beginner .difficulty-count {
+    color: #4caf50;
+}
+
+.difficulty-item.beginner {
+    border-top: 4px solid #4caf50;
+}
+
+.difficulty-item.intermediate .difficulty-icon,
+.difficulty-item.intermediate .difficulty-count {
+    color: #ff9800;
+}
+
+.difficulty-item.intermediate {
+    border-top: 4px solid #ff9800;
+}
+
+.difficulty-item.advanced .difficulty-icon,
+.difficulty-item.advanced .difficulty-count {
+    color: #f44336;
+}
+
+.difficulty-item.advanced {
+    border-top: 4px solid #f44336;
+}
+
+/* ProgressInfo стили */
+.progress-info {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .progress-header-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .difficulty-bars {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .progress-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .progress-label {
+        min-width: auto;
+    }
+
+    .progress-bar-wrapper {
+        width: 100%;
+    }
+
+    .progress-percent {
+        align-self: flex-end;
+    }
+
+    .deadline-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .deadline-label {
+        min-width: auto;
+    }
+}
+

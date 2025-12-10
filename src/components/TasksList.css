@@ -1,8 +1,231 @@
-.tasks-list {
-    --todoListRowGap: 8px;
+/* TasksList.css */
 
+.tasks-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    gap: 24px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.task-item__container {
     display: flex;
     flex-direction: column;
-    gap: var(--todoListRowGap);
+    height: 100%;
+    position: relative;
+}
+
+.task-item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+    box-shadow: var(--box-shadow);
+    padding: 24px;
+    height: 280px;
+    min-height: 280px; /* Добавили минимальную высоту */
+    transition: all var(--transition-duration) ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    box-sizing: border-box; /* Важно! */
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 8px -4px rgba(12, 12, 13, 0.05), 0 24px 48px -4px rgba(12, 12, 13, 0.15);
+}
+
+/* Статус в левом верхнем углу */
+.task-item__status {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.status-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Иконка more в правом верхнем углу */
+.task-item__more-link {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    opacity: 0.6;
+    transition: opacity var(--transition-duration) ease;
+}
+
+.task-item__more-link:hover {
+    opacity: 1;
+}
+
+.more-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Заголовок технологии */
+.task-item__header {
+    margin: 8px 0 12px 0;
+    padding-left: 44px; /* Ширина иконки (32px) + отступ (12px) */
+    padding-right: 44px; /* Отступ для иконки more */
+}
+
+.task-item__title {
+    font-size: var(--font-card-size);
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin: 0;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-break: break-word; /* Перенос длинных слов */
+}
+
+/* Описание */
+.task-item__description {
+    flex-grow: 1;
+    overflow: hidden;
+    margin-bottom: 16px;
+    min-height: 60px; /* Минимальная высота для описания */
+}
+
+.task-item__description-text {
+    font-size: 16px;
+    color: var(--color-gray-4);
+    line-height: 1.5;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+}
+
+/* Срок выполнения в правом нижнем углу */
+.task-item__deadline {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    text-align: right;
+    z-index: 2;
+}
+
+.deadline-text {
+    font-size: 14px;
+    color: var(--color-gray-3);
+    display: block;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.deadline-text.no-deadline {
+    color: var(--color-gray-3);
+    font-style: italic;
+}
+
+.deadline-info {
+    font-size: 12px;
+    color: var(--color-gray-3);
+    display: block;
+    white-space: nowrap;
+}
+
+/* Стили для статусов */
+.task-item.inprocess {
+    background-color: var(--color-dark-2);
+    border-color: var(--color-dark-2);
+}
+
+.task-item.inprocess .task-item__title {
+    color: var(--color-white);
+}
+
+.task-item.inprocess .task-item__description-text {
+    color: var(--color-gray-2);
+}
+
+.task-item.inprocess .deadline-text,
+.task-item.inprocess .deadline-info {
+    color: var(--color-gray-2);
+}
+
+.task-item.completed {
+    background-color: var(--color-gray-2);
+    border-color: var(--color-gray-3);
+}
+
+.task-item.completed .task-item__title {
+    color: var(--color-gray-4);
+    text-decoration: line-through;
+}
+
+.task-item.completed .task-item__description-text {
+    color: var(--color-gray-1);
+}
+
+.task-item.completed .deadline-text,
+.task-item.completed .deadline-info {
+    color: var(--color-gray-3);
+}
+
+/* Сообщения об отсутствии задач */
+.task__empty-message,
+.todo__empty-message {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 18px;
+    color: var(--color-gray-4);
+    background-color: var(--color-gray-1);
+    border-radius: var(--border-radius);
+    border: var(--border);
+    margin: 20px 0;
+}
+
+.todo__empty-message {
+    color: var(--color-gray-3);
+}
+
+/* ----------- МЕДИА ЗАПРОСЫ ----------- */
+
+/* Для ноутбуков */
+@media (max-width: 900px) {
+    .tasks-list {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 20px;
+    }
+
+    .task-item {
+        height: 260px;
+        min-height: 260px;
+        padding: 22px;
+    }
+
+    .task-item__title {
+        font-size: 32px;
+    }
 }
 

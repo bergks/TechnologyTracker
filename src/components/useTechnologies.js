@@ -1,45 +1,68 @@
 import useLocalStorage from "./useLocalStorage.js";
 import {useState} from "react";
 
-const initialTasks = [
-    {id: 'task1', title: 'Task 1', isComplete: 'completed', description: 'Task1 description', notes: ''},
-    {id: 'task2', title: 'Task 2', isComplete: 'inprocess', description: 'Task2 description', notes: ''},
-    {id: 'task3', title: 'Task 3', isComplete: 'uncompleted', description: 'Task3 description', notes: ''},
-]
+// Пустой массив - пользователь начинает с чистого листа
+const initialUserTechnologies = [];
 
 function useTechnologies() {
-    const [technologies, setTechnologies] = useLocalStorage('technologies',
-        initialTasks);
+    // Технологии пользователя (добавленные им)
+    const [userTechnologies, setUserTechnologies] = useLocalStorage('user_technologies', initialUserTechnologies);
 
     const [filter, setFilter] = useState('all');
-
     const [searchQuery, setSearchQuery] = useState('');
-
     const [randomTask, setRandomTask] = useState(null);
+
+    // Добавить технологию к пользователю
+    const addTechnology = (technology) => {
+        // Проверяем, не добавлена ли уже
+        if (userTechnologies.some(t => t.id === technology.id)) {
+            alert(`Технология "${technology.title}" уже добавлена!`);
+            return;
+        }
+
+        // Добавляем с базовыми полями пользователя
+        setUserTechnologies(prev => [...prev, {
+            ...technology,
+            isComplete: 'uncompleted',
+            notes: '',
+            addedAt: new Date().toISOString(),
+            isUserAdded: true
+        }]);
+    };
 
     const changeFilter = (filterName) => {
         setFilter(filterName);
     }
 
-    const getFilteredTasks = () => {
-        const tasksToFilter = filteredTasks ?? technologies;
+    // Удалить технологию у пользователя
+    const removeTechnology = (id) => {
+        setUserTechnologies(prev => prev.filter(tech => tech.id !== id));
+    };
 
-        switch(filter) {
-            case 'completed':
-                return tasksToFilter.filter(task => task.isComplete === 'completed');
-            case 'inprocess':
-                return tasksToFilter.filter(task => task.isComplete === 'inprocess');
-            case 'uncompleted':
-                return tasksToFilter.filter(task => task.isComplete === 'uncompleted');
-            case 'all':
-            default:
-                return technologies;
-        }
+    // Проверить, добавлена ли технология пользователем
+    const isTechnologyAdded = (id) => {
+        return userTechnologies.some(tech => tech.id === id);
+    };
+
+    // Получить добавленные технологии
+    const getAddedTechnologies = () => {
+        return userTechnologies;
+    };
+
+    const updateTechnologyDeadline = (id, deadline) => {
+        setUserTechnologies(prev =>
+            prev.map((technology) => {
+                if (technology.id === id) {
+                    return {...technology, deadline: deadline};
+                }
+                return technology;
+            }))
     }
 
+    // Остальные функции работают ТОЛЬКО с userTechnologies
     const changeTaskStatus = (id, status) => {
-        setTechnologies(
-            technologies.map((task) => {
+        setUserTechnologies(prev =>
+            prev.map((task) => {
                 if (task.id === id) {
                     if (status === 'completed') {
                         return{...task, isComplete: 'uncompleted'};
@@ -53,70 +76,117 @@ function useTechnologies() {
                 }
                 return task;
             })
-        )
-    }
+        );
+    };
 
-    const changeNotes = (id, notes) => {
-        setTechnologies(technologies.map((task) => {
+    const changeTaskStatusInCard = (id, status) => {
+        setUserTechnologies(prev =>
+        prev.map((task) => {
             if (task.id === id) {
-                return {...task, notes: notes};
+                return {...task, isComplete: status};
             }
             return task;
         }))
     }
 
-    const markAllTasksCompleted = () => {
-        setTechnologies (
-            technologies.map((task) => {
-                return {...task, isComplete: 'completed'};
+    const changeNotes = (id, notes) => {
+        setUserTechnologies(prev =>
+            prev.map((task) => {
+                if (task.id === id) {
+                    return {...task, notes: notes};
+                }
+                return task;
             })
-        )
-    }
+        );
+    };
+
+    const getFilteredTasks = () => {
+        const tasksToFilter = filteredTasks ?? userTechnologies;
+
+        switch(filter) {
+            case 'completed':
+                return tasksToFilter.filter(task => task.isComplete === 'completed');
+            case 'inprocess':
+                return tasksToFilter.filter(task => task.isComplete === 'inprocess');
+            case 'uncompleted':
+                return tasksToFilter.filter(task => task.isComplete === 'uncompleted');
+            case 'all':
+            default:
+                return userTechnologies;
+        }
+    };
+
+    // Обновляем функции для работы с userTechnologies
+    const markAllTasksCompleted = () => {
+        setUserTechnologies(prev =>
+            prev.map((task) => ({
+                ...task,
+                isComplete: 'completed'
+            }))
+        );
+    };
 
     const resetAllTasks = () => {
-        setTechnologies (
-            technologies.map((task) => {
-                return {...task, isComplete: 'uncompleted'};
-            })
-        )
-    }
+        setUserTechnologies(prev =>
+            prev.map((task) => ({
+                ...task,
+                isComplete: 'uncompleted'
+            }))
+        );
+    };
 
     const chooseRandomTask = () => {
-        const uncompletedTasks = technologies.filter(task => task.isComplete === 'uncompleted');
+        const uncompletedTasks = userTechnologies.filter(task => task.isComplete === 'uncompleted');
         if (uncompletedTasks.length === 0) {
             setRandomTask(null);
             return;
         }
-        const randomTaskId = Math.floor(Math.random() * uncompletedTasks.length);
-        setTechnologies(
-            technologies.map((task) => {
-                if (task.id === uncompletedTasks[randomTaskId].id) {
+        const randomIndex = Math.floor(Math.random() * uncompletedTasks.length);
+        const selectedTask = uncompletedTasks[randomIndex];
+
+        setUserTechnologies(prev =>
+            prev.map((task) => {
+                if (task.id === selectedTask.id) {
                     return {...task, isComplete: 'inprocess'};
                 }
                 return task;
             })
-        )
-        setRandomTask(uncompletedTasks[randomTaskId]);
-    }
+        );
+        setRandomTask(selectedTask);
+    };
 
     const clearSearchQuery = searchQuery.trim().toLowerCase();
     const filteredTasks = clearSearchQuery.length > 0
-        ? technologies.filter(({title}) => title.toLowerCase().includes(clearSearchQuery))
+        ? userTechnologies.filter(({title}) => title.toLowerCase().includes(clearSearchQuery))
         : null;
 
     return {
-    technologies,
-    changeNotes,
-    changeTaskStatus,
-    changeFilter,
-    getFilteredTasks,
-    chooseRandomTask,
-    resetAllTasks,
-    markAllTasksCompleted,
-    setSearchQuery,
-    searchQuery,
-    filteredTasks,
-    randomTask,}
+        // Основные данные
+        userTechnologies,
+        addTechnology,
+        removeTechnology,
+        isTechnologyAdded,
+        getAddedTechnologies,
+
+        // Функции для работы с добавленными технологиями
+        changeNotes,
+        changeFilter,
+        changeTaskStatus,
+        changeTaskStatusInCard,
+        updateTechnologyDeadline,
+        getFilteredTasks,
+        chooseRandomTask,
+        resetAllTasks,
+        markAllTasksCompleted,
+
+        // Поиск и фильтрация
+        setSearchQuery,
+        searchQuery,
+        filteredTasks,
+
+        // Дополнительно
+        randomTask
+    };
 }
 
 export default useTechnologies;

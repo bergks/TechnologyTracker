@@ -1,0 +1,174 @@
+/* QuickActions.css - вариант с кнопками в строку */
+
+.QuickActions {
+    background-color: var(--color-gray-1);
+    border: var(--border);
+    border-radius: var(--border-radius-big);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin: 20px 30px;
+}
+
+.QuickActions__buttons-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.QuickActions__Button {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-duration) ease;
+    text-align: center;
+    min-width: 120px;
+}
+
+.QuickActions__Button:hover {
+    background-color: var(--color-gray-2);
+    transform: translateY(-1px);
+}
+
+.QuickActions__Button:active {
+    transform: translateY(0);
+}
+
+/* Медиа запросы для адаптивности */
+
+/* Для ноутбуков и планшетов */
+@media (max-width: 1024px) {
+    .QuickActions {
+        margin: 20px;
+        padding: 18px;
+    }
+
+    .QuickActions__buttons-container {
+        gap: 30px;
+    }
+
+    .QuickActions__Button {
+        font-size: 15px;
+        padding: 10px 0;
+    }
+}
+
+/* Для планшетов в портретном режиме */
+@media (max-width: 768px) {
+    .QuickActions {
+        margin: 15px;
+        padding: 16px;
+        border-radius: var(--border-radius);
+    }
+
+    .QuickActions__buttons-container {
+        gap: 15px;
+        flex-wrap: wrap; /* Разрешаем перенос строк */
+    }
+
+    .QuickActions__Button {
+        flex: 1 1 calc(50% - 8px); /* 2 кнопки в строку */
+        min-width: calc(50% - 8px);
+        margin-bottom: 8px;
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    .QuickActions__Button:nth-last-child(-n+2) {
+        margin-bottom: 0;
+    }
+}
+
+/* Для мобильных телефонов */
+@media (max-width: 576px) {
+    .QuickActions {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .QuickActions__buttons-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .QuickActions__Button {
+        flex: 1 1 100%;
+        min-width: 100%;
+        margin-bottom: 0;
+        padding: 12px 0;
+        font-size: 14px;
+    }
+
+    .QuickActions__Button:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 400px) {
+    .QuickActions {
+        margin: 8px;
+        padding: 12px;
+    }
+
+    .QuickActions__buttons-container {
+        gap: 10px;
+    }
+
+    .QuickActions__Button {
+        padding: 10px 0;
+        font-size: 13px;
+    }
+}
+
+/* Темная тема */
+@media (prefers-color-scheme: dark) {
+    .QuickActions {
+        background-color: var(--color-gray-1);
+        border-color: var(--color-gray-2);
+    }
+
+    .QuickActions__Button {
+        background-color: var(--color-white);
+        color: var(--color-dark-1);
+    }
+
+    .QuickActions__Button:hover {
+        background-color: var(--color-gray-2);
+    }
+}
+
+[data-theme="dark"] .QuickActions {
+    background-color: var(--color-gray-1);
+    border-color: var(--color-gray-2);
+}
+
+[data-theme="dark"] .QuickActions__Button {
+    background-color: var(--color-white);
+    color: var(--color-dark-1);
+}
+
+[data-theme="dark"] .QuickActions__Button:hover {
+    background-color: var(--color-gray-2);
+}
+
+/* Особые стили для длинного текста на маленьких экранах */
+@media (max-width: 480px) {
+    .QuickActions__Button {
+        word-break: break-word;
+        hyphens: auto;
+        line-height: 1.3;
+        min-height: 44px; /* Минимальная высота для touch-устройств */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+
+

@@ -1,4 +1,4 @@
-
+import "./NotesArea.css"
 
 const NotesArea = (props) => {
     const {

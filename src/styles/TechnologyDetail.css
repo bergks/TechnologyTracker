@@ -1,0 +1,499 @@
+/* TechnologyDetail.css */
+
+.technology-detail {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.detail-header {
+    background-color: var(--color-gray-1);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-small);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    color: var(--color-dark-1);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--transition-duration) ease;
+}
+
+.back-link:hover {
+    background-color: var(--color-gray-2);
+    transform: translateY(-1px);
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-change-deadline {
+    padding: 10px 20px;
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    color: var(--color-dark-1);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-duration) ease;
+}
+
+.btn-change-deadline:hover {
+    background-color: var(--color-gray-2);
+    transform: translateY(-1px);
+}
+
+.status-select {
+    padding: 10px 16px;
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    color: var(--color-dark-1);
+    font-weight: 500;
+    font-size: var(--font-size-small);
+    cursor: pointer;
+    min-width: 140px;
+}
+
+.status-select option {
+    font-size: var(--font-size-small);
+}
+
+.technology-content {
+    background-color: var(--color-gray-1);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+.technology-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.technology-title {
+    font-size: var(--font-card-size);
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin: 0;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--color-gray-2);
+}
+
+/* Секции */
+.technology-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+    margin: 0 0 16px 0;
+}
+
+/* Статус технологии */
+.technology-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-badge.uncompleted {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.status-badge.inprocess {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.status-badge.completed {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* Метки технологии */
+.technology-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--color-gray-1);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+}
+
+.meta-label {
+    font-weight: 500;
+    color: var(--color-gray-4);
+}
+
+.meta-value {
+    color: var(--color-dark-1);
+    font-weight: 500;
+}
+
+/* Сложность */
+.difficulty-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.difficulty-badge.beginner {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.difficulty-badge.intermediate {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.difficulty-badge.advanced {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Дедлайн */
+.deadline-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.deadline-display {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.deadline-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+}
+
+.deadline-text.no-deadline {
+    color: var(--color-gray-4);
+    font-style: italic;
+}
+
+.deadline-info {
+    font-size: 14px;
+    color: var(--color-gray-4);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Описание */
+.description-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.description-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-dark-2);
+    margin: 0;
+}
+
+/* Ресурсы */
+.resources-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+.resources-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.resource-link {
+    color: var(--color-dark-1);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    background-color: var(--color-gray-1);
+    border-radius: var(--border-radius);
+    border: 1px solid transparent;
+    transition: all var(--transition-duration) ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.resource-link:hover {
+    background-color: var(--color-gray-2);
+    border-color: var(--color-gray-3);
+    transform: translateY(-1px);
+}
+
+.resource-icon {
+    color: var(--color-gray-4);
+    font-size: 16px;
+}
+
+.no-resources {
+    font-size: 14px;
+    color: var(--color-gray-4);
+    font-style: italic;
+}
+
+/* Заметки */
+.notes-section {
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    padding: 20px;
+}
+
+/* Форма дедлайна в модалке */
+.deadline-form {
+    padding: 20px 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--color-dark-1);
+}
+
+.optional-marker {
+    color: var(--color-gray-4);
+    font-weight: normal;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    background-color: var(--color-white);
+    color: var(--color-dark-1);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-gray-4);
+}
+
+.form-input.error {
+    border-color: #dc3545;
+}
+
+.error-message {
+    display: block;
+    margin-top: 8px;
+    color: #dc3545;
+    font-size: 14px;
+}
+
+.form-info {
+    background-color: var(--color-gray-1);
+    border-left: 4px solid var(--color-gray-3);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 0 4px 4px 0;
+}
+
+.hint {
+    margin: 0 0 8px 0;
+    color: var(--color-gray-4);
+    font-size: 14px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: var(--border);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-cancel {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-duration) ease;
+}
+
+.btn-primary {
+    background-color: var(--color-dark-1);
+    color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-dark-2);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--color-gray-2);
+    color: var(--color-dark-1);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-gray-3);
+    transform: translateY(-1px);
+}
+
+.btn-cancel {
+    background-color: transparent;
+    border: var(--border);
+    color: var(--color-dark-1);
+}
+
+.btn-cancel:hover:not(:disabled) {
+    background-color: var(--color-gray-1);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-cancel:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.technology-not-found {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.technology-not-found h1 {
+    font-size: 28px;
+    color: var(--color-dark-1);
+    margin-bottom: 16px;
+}
+
+.technology-not-found p {
+    color: var(--color-gray-4);
+    margin-bottom: 24px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .technology-detail {
+        padding: 15px;
+    }
+
+    .detail-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-change-deadline,
+    .status-select {
+        width: 100%;
+    }
+
+    .technology-content {
+        padding: 20px;
+    }
+
+    .technology-title {
+        font-size: 32px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .meta-item {
+        flex: 1;
+        min-width: calc(50% - 6px);
+    }
+}

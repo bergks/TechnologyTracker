@@ -17,9 +17,9 @@
         height: 100%;
         border: var(--border);
         border-radius: var(--border-radius);
-        transition: width 0.5s ease-in-out;
+        transition: width 0.5s ease-in-out, transform 1s ease;
 
-        width: 0%;
+        width: 0;
 
         &.progress-bar-inner-inprocess{
             background-color: var(--color-black);
@@ -32,8 +32,19 @@
         &.progress-bar-inner-completed{
             background-color: var(--color-gray-3);
         }
+
+        &.progress-bar-inner-withDeadline{
+            background-color: var(--color-gray-3);
+        }
+        &.progress-bar-inner-withoutDeadline{
+            background-color: var(--color-black);
+        }
     }
 
+}
+
+.progress-bar:hover{
+    transform: translateY(-2px);
 }
 
 .progress-info{

@@ -1,0 +1,188 @@
+/* Navigation.css */
+
+.navigation {
+    background-color: var(--color-white);
+    border-bottom: var(--border);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px; /* Используем --input-height если нужно */
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-text {
+    font-size: var(--font-card-size);
+    font-weight: 500;
+    color: var(--color-dark-1);
+    letter-spacing: -0.5px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--color-gray-4);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition-duration);
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    background-color: var(--color-gray-1);
+}
+
+.nav-link.active {
+    background-color: var(--color-gray-2);
+    color: var(--color-dark-1);
+}
+
+/* Медиа запросы для адаптивности */
+
+/* Для планшетов и маленьких ноутбуков */
+@media (max-width: 1024px) {
+    .nav-container {
+        padding: 0 15px;
+    }
+
+    .brand-text {
+        font-size: 32px;
+    }
+
+    .nav-link {
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+}
+
+/* Для планшетов в портретном режиме */
+@media (max-width: 768px) {
+    .nav-container {
+        height: 70px;
+        padding: 0 12px;
+    }
+
+    .brand-text {
+        font-size: 28px;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}
+
+/* Для мобильных телефонов */
+@media (max-width: 576px) {
+    .nav-container {
+        height: 60px;
+        padding: 0 10px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-brand {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .brand-text {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 6px 10px;
+        font-size: 13px;
+        flex: 1;
+        text-align: center;
+        min-width: 0; /* Позволяет тексту сжиматься */
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 400px) {
+    .brand-text {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 1px;
+    }
+
+    .nav-link {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}
+
+/* Для темной темы */
+@media (prefers-color-scheme: dark) {
+    .navigation {
+        background-color: var(--color-white);
+        border-bottom-color: var(--color-gray-2);
+    }
+
+    .brand-text {
+        color: var(--color-dark-1);
+    }
+}
+
+[data-theme="dark"] .navigation {
+    background-color: var(--color-white);
+    border-bottom-color: var(--color-gray-2);
+}
+
+[data-theme="dark"] .brand-text {
+    color: var(--color-dark-1);
+}
+
+[data-theme="dark"] .nav-link {
+    color: var(--color-gray-4);
+}
+
+[data-theme="dark"] .nav-link:hover {
+    background-color: var(--color-gray-1);
+}
+
+[data-theme="dark"] .nav-link.active {
+    background-color: var(--color-gray-2);
+    color: var(--color-dark-1);
+}

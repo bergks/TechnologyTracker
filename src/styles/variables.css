@@ -1,23 +1,49 @@
+/* В глобальные стили или index.css */
 :root {
+    /* Существующие переменные для светлой темы */
     --color-white: #FFFFFF;
     --color-black: #000000;
-
     --color-dark-1: #1E1E1E;
     --color-dark-2: #2C2C2C;
-
     --color-gray-1: #F5F5F5;
     --color-gray-2: #D9D9D9;
     --color-gray-3: #B3B3B3;
     --color-gray-4: #757575;
-
     --border: 1px solid var(--color-gray-2);
     --border-radius: 8px;
-
     --box-shadow: 0 4px 4px -4px rgba(12, 12, 13, 0.05), 0 16px 32px -4px rgba(12, 12, 13, 0.1);
-
     --input-height: 80px;
-
     --transition-duration: 0.2s;
-
     --font-card-size: 36px;
+    --font-size-small: 20px;
+    --border-radius-big: 20px;
+}
+
+[data-theme="dark"] {
+    --color-white: #1E1E1E;
+    --color-black: #FFFFFF;
+    --color-dark-1: #FFFFFF;
+    --color-dark-2: #F5F5F5;
+    --color-gray-1: #2C2C2C;
+    --color-gray-2: #3C3C3C;
+    --color-gray-3: #757575;
+    --color-gray-4: #B3B3B3;
+    --border: 1px solid var(--color-gray-2);
+    --box-shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.3), 0 16px 32px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* Для системной темы по умолчанию */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --color-white: #1E1E1E;
+        --color-black: #FFFFFF;
+        --color-dark-1: #FFFFFF;
+        --color-dark-2: #F5F5F5;
+        --color-gray-1: #2C2C2C;
+        --color-gray-2: #3C3C3C;
+        --color-gray-3: #757575;
+        --color-gray-4: #B3B3B3;
+        --border: 1px solid var(--color-gray-2);
+        --box-shadow: 0 4px 4px -4px rgba(0, 0, 0, 0.3), 0 16px 32px -4px rgba(0, 0, 0, 0.4);
+    }
 }

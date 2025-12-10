@@ -1,0 +1,51 @@
+/* Search.css */
+
+.search-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    position: relative;
+}
+
+.search-form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.search-form input {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 50px 0 20px;
+    border: var(--border);
+    border-radius: var(--border-radius-big);
+    background-color: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 16px;
+    transition: all var(--transition-duration) ease;
+    box-shadow: var(--box-shadow);
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: var(--color-gray-4);
+    box-shadow: 0 0 0 3px rgba(117, 117, 117, 0.1);
+}
+
+.search-form input::placeholder {
+    color: var(--color-gray-3);
+}
+
+/* Иконка поиска (можно добавить через CSS псевдоэлемент) */
+.search-form input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%23757575' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 20px 20px;
+}

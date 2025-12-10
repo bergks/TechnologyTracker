@@ -8,14 +8,13 @@
 
 
 body {
-  display: flex;
-  justify-content: center;
   align-items: start;
   min-height: 100vh;
-  padding: 100px 30px;
   font-family: 'MyCustomFont', sans-serif;
-  background-color: var(--color-gray-1);
-    font-size: 36px;
+    font-size: var(--font-size-small);
+    background-color: var(--color-white);
+    color: var(--color-black);
+    transition: background-color var(--transition-duration), color var(--transition-duration);
 }
 
 input,

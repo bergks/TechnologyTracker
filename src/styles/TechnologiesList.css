@@ -1,0 +1,20 @@
+.tasks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.task__empty-message {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 18px;
+    color: var(--color-gray-4);
+    background-color: var(--color-gray-1);
+    border-radius: var(--border-radius);
+    border: var(--border);
+    margin: 20px 0;
+}

@@ -1,0 +1,65 @@
+/* FilterTasks.css */
+
+.filter-tasks__container {
+    background-color: var(--color-gray-1);
+    border: var(--border);
+    border-radius: var(--border-radius-big);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin: 20px 30px;
+}
+
+.filter-tasks__buttons-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.filter-tasks__button {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+    color: var(--color-dark-1);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-duration) ease;
+    text-align: center;
+    min-width: 120px;
+}
+
+.filter-tasks__button:hover {
+    background-color: var(--color-gray-2);
+    transform: translateY(-1px);
+}
+
+.filter-tasks__button:active {
+    transform: translateY(0);
+}
+
+/* Стиль активной кнопки */
+.filter-tasks__button.active {
+    background-color: var(--color-gray-2);
+    color: var(--color-dark-1);
+    font-weight: 600;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .filter-tasks__buttons-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .filter-tasks__button {
+        min-width: calc(50% - 15px);
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-tasks__button {
+        min-width: 100%;
+    }
+}
